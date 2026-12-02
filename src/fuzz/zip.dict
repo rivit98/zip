@@ -1,0 +1,87 @@
+# AFL dictionary for the ZIP format (archive group) and the build programs.
+
+# ── record signatures ────────────────────────────────────────────────────────
+sig_local="PK\x03\x04"
+sig_central="PK\x01\x02"
+sig_eocd="PK\x05\x06"
+sig_zip64_eocd="PK\x06\x06"
+sig_zip64_locator="PK\x06\x07"
+sig_data_descriptor="PK\x07\x08"
+sig_digital_signature="PK\x05\x05"
+sig_split="PK\x30\x30"
+
+# ── version needed / made by ─────────────────────────────────────────────────
+ver_10="\x0a\x00"
+ver_20="\x14\x00"
+ver_45="\x2d\x00"
+made_by_unix="\x1e\x03"
+made_by_dos="\x14\x00"
+made_by_ntfs="\x3f\x0a"
+
+# ── general purpose flags ────────────────────────────────────────────────────
+gpf_encrypted="\x01\x00"
+gpf_descriptor="\x08\x00"
+gpf_encrypted_descriptor="\x09\x00"
+gpf_utf8="\x00\x08"
+gpf_strong="\x41\x00"
+
+# ── compression methods ──────────────────────────────────────────────────────
+method_stored="\x00\x00"
+method_deflate="\x08\x00"
+method_deflate64="\x09\x00"
+method_bzip2="\x0c\x00"
+method_lzma="\x0e\x00"
+method_aes="\x63\x00"
+
+# ── extra field headers ──────────────────────────────────────────────────────
+extra_zip64="\x01\x00"
+extra_zip64_8="\x01\x00\x08\x00"
+extra_zip64_16="\x01\x00\x10\x00"
+extra_zip64_24="\x01\x00\x18\x00"
+extra_ntfs="\x0a\x00"
+extra_ut="UT"
+extra_ux="ux"
+extra_unix="\x0d\x00"
+extra_aes="\x01\x99"
+extra_unicode_path="up"
+
+# ── external attributes (high 16 bits: unix mode) ────────────────────────────
+attr_symlink="\x00\x00\xff\xa1"
+attr_file644="\x00\x00\xa4\x81"
+attr_file755="\x00\x00\xed\x81"
+attr_dir755="\x00\x00\xed\x41"
+attr_setuid="\x00\x00\xed\x89"
+attr_sticky_dir="\x00\x00\xff\x43"
+attr_dos_dir="\x10\x00\x00\x00"
+
+# ── sizes and offsets that matter ────────────────────────────────────────────
+u16_max="\xff\xff"
+u32_max="\xff\xff\xff\xff"
+u32_zero="\x00\x00\x00\x00"
+u64_max="\xff\xff\xff\xff\xff\xff\xff\xff"
+u32_2g="\x00\x00\x00\x80"
+
+# ── deflate streams ──────────────────────────────────────────────────────────
+deflate_empty_fixed="\x03\x00"
+deflate_stored_block="\x01\x00\x00\xff\xff"
+deflate_dynamic_hdr="\x05"
+
+# ── names ────────────────────────────────────────────────────────────────────
+name_dotdot="../"
+name_dotdot2="../../"
+name_dot="./"
+name_backslash_dotdot="..\\"
+name_abs="/"
+name_drive="C:"
+name_drive_slash="C:\\"
+name_unc="\\\\"
+name_trailing="/"
+name_nul="\x00"
+name_proc="/proc/self/"
+name_dev_shm="/dev/shm/"
+name_long_ext=".txt"
+
+# ── symlink targets ──────────────────────────────────────────────────────────
+link_dot="."
+link_up="../"
+link_etc="/etc/passwd"
